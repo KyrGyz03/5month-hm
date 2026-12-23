@@ -14,7 +14,10 @@ def category_list_api_view(request):
 
 @api_view(['GET'])
 def category_detail_api_view(request, id):
-    cat = Category.objects.get(id = id)
+    try:
+        cat = Category.objects.get(id = id)
+    except:
+        return Response(status=status.HTTP_404_NOT_FOUND)
     data = CategoryDetailSerializer(cat, many = False).data
     return Response(data=data)
 
@@ -26,7 +29,10 @@ def product_list_api_view(request):
 
 @api_view(['GET'])
 def product_detail_api_view(request, id):
-    product = Product.objects.get(id = id)
+    try:
+        product = Product.objects.get(id = id)
+    except:
+        return Response(status=status.HTTP_404_NOT_FOUND)
     data = ProductDetailSerializer(product, many = False).data
     return Response(data=data)
 
@@ -37,6 +43,9 @@ def review_list_api_view(request):
     return Response(data= data)
 @api_view(['GET'])
 def review_detail_api_view(request, id):
-    review = Review.objects.get(id=id)
+    try:
+        review = Review.objects.get(id=id)
+    except:
+        return Response(status=status.HTTP_404_NOT_FOUND)
     data = ReviewDetailSerializer(review, many = False).data
     return Response(data= data)
